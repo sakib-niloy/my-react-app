@@ -4,12 +4,11 @@ import { useParams } from 'react-router-dom'
 const PostById = () => {
   const { id } = useParams()
   const [post, setPost] = useState(null)
-  const [user, setUser] = useState(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
 
   useEffect(() => {
-    const loadPostAndUser = async () => {
+    const loadPost = async () => {
       setLoading(true)
       setError(null)
 
@@ -21,23 +20,15 @@ const PostById = () => {
 
         const postData = await postResponse.json()
         setPost(postData)
-
-        const userResponse = await fetch(`https://jsonplaceholder.typicode.com/users/${postData.userId}`)
-        if (!userResponse.ok) {
-          throw new Error('User not found')
-        }
-
-        const userData = await userResponse.json()
-        setUser(userData)
       } catch (err) {
-        setError(err.message || 'Something went wrong')
+        setError(err.message || 'Unable to load post')
       } finally {
         setLoading(false)
       }
     }
 
     if (id) {
-      loadPostAndUser()
+      loadPost()
     }
   }, [id])
 
@@ -56,17 +47,10 @@ const PostById = () => {
   return (
     <div className="container mt-4">
       <h2>Post Details</h2>
+      <h2>{post.userId}</h2>
+      <h2>{post.id}</h2>
       <h3>{post.title}</h3>
       <p>{post.body}</p>
-
-      {user && (
-        <div className="mt-3">
-          <h4>Author</h4>
-          <p><strong>Name:</strong> {user.name}</p>
-          <p><strong>Email:</strong> {user.email}</p>
-          <p><strong>Phone:</strong> {user.phone}</p>
-        </div>
-      )}
     </div>
   )
 }
