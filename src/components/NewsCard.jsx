@@ -11,8 +11,10 @@ const NewsCard = ({ articles }) => {
                             style={{ height: '180px', objectFit: 'cover' }}
                         />
                         <div className="card-body">
+                            <p className="card-text"><strong>Source:</strong> {article.source.name}</p>
                             <h5 className="card-title">{article.title}</h5>
                             <p className="card-text">{article.description || 'No description available.'}</p>
+                            <p className="card-text"><small className="text-muted">{new Date(article.publishedAt).toGMTString()}</small></p>
                             <a href={article.url} className="btn btn-primary" target="_blank" rel="noreferrer">
                                 Read more
                             </a>

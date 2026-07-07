@@ -31,11 +31,15 @@ const News = () => {
 
     return (
         <>
-            <div className="container d-flex justify-content-center">
+            <div className="container text-center mt-4">
                 <h2>News Page</h2>
             </div>
-            <div className="cardContainer">
+            <div className="cardContainer container d-flex justify-content-center">
                 <NewsCard articles={articles} />
+            </div>
+            <div className="nextPreviousbtnContainer">
+                <button className="btn btn-primary">Previous</button>
+                <button className="btn btn-primary">Next</button>
             </div>
         </>
     )

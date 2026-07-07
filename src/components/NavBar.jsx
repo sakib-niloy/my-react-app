@@ -8,14 +8,15 @@ const NavBar = (props)=>{
     return(
         <>
             <div className='nav-bar'>
-                <img height='50' width='50' src={logo} alt="Logo" />
-                <h3>Unknown app</h3>
-                <h3>search bar here</h3>
-                <Link style={{ textDecoration: 'none' }} to='/news'>News</Link>
-                <input type='text' placeholder='search here'/>
-                <h3>User name</h3>
-                <button onClick={()=>{window.location.href='/'}}>Logout</button> 
-                <button onClick={()=>{window.location.href='/login'}}>Login</button>
+                <img className='nav-logo' height='50' width='50' src={logo} alt="Logo" />
+                <h3 className='nav-title'>Unknown app</h3>
+                <Link className='nav-link' to='/news'>News</Link>
+                <input className='nav-search' type='text' placeholder='search here'/>
+                <h3 className='nav-user'>User name</h3>
+                <div className='nav-actions'>
+                    <button className='nav-button' onClick={()=>{window.location.href='/'}}>Logout</button>
+                    <button className='nav-button' onClick={()=>{window.location.href='/login'}}>Login</button>
+                </div>
             </div>
         </>
     )
